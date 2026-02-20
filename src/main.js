@@ -2,14 +2,11 @@ import kaboom from "kaboom";
 kaboom({ pixelDensity: 1 });
 
 // LOAD SPRITES
-loadSprite("snoop1", "/sprites/snoop1.png");
-loadSprite("snoop2", "/sprites/snoop2.png");
-loadSprite("bg", "/sprites/background.png");
+loadSprite("plane1", "/sprites/plane1.png");
+loadSprite("bg", "/sprites/background.jpg");
 loadSprite("doghouse", "/sprites/doghouse.png");
-loadSprite("house", "/sprites/house.png");
+loadSprite("twin-towers", "/sprites/twin-towers.png");
 loadSprite("ballon", "/sprites/ballon.png");
-const frames = ["snoop1", "snoop2"];
-
 console.log(width());
 
 // CONSTANTS 480
@@ -19,7 +16,7 @@ const SPEED = width() > 1300 ? 480 : 150;
 const scrollSpeed = 200;
 
 let last = 0;
-const targetFPS = 30;
+const targetFPS = 60;
 const frameDuration = 1 / targetFPS;
 setBackground(254, 244, 230, 255);
 
@@ -33,12 +30,12 @@ scene("game", () => {
   add([sprite("bg", { height: height() }), pos(background.width, 0), "bg"]);
   add([sprite("bg", { height: height() }), pos(background.width * 2, 0), "bg"]);
 
-  // SNOOPY
+  // PLANE
   const player = add([
-    sprite("snoop1", { height: height() / 10 }),
-    scale(-1, 1),
+    sprite("plane1", { height: height() / 10 }),
+    scale(1, 1),
     pos(height() / 10 + 50, 100),
-    "snoop1",
+    "plane1",
     area(),
     body(),
   ]);
@@ -88,7 +85,7 @@ scene("game", () => {
 
   function spawnHouse() {
     add([
-      sprite("house", { height: height() / rand(1.9, 3) }),
+      sprite("twin-towers", { height: height() / rand(1.9, 3) }),
       area(),
       pos(width(), height() - FLOOR_HEIGHT),
       anchor("botleft"),
@@ -100,7 +97,7 @@ scene("game", () => {
           }
         },
       },
-      "house",
+      "twin-towers",
     ]);
   }
 
@@ -145,7 +142,7 @@ scene("game", () => {
     go("lose", score);
     addKaboom(player.pos);
   });
-  player.onCollide("house", () => {
+  player.onCollide("twin-towers", () => {
     go("lose", score);
     addKaboom(player.pos);
   });
@@ -161,7 +158,7 @@ scene("game", () => {
     color(0, 0, 0),
   ]);
 
-  let snoop = true;
+  let plane1 = true;
 
   onUpdate(() => {
     const now = time();
@@ -175,11 +172,7 @@ scene("game", () => {
 
     if (score % gameSpeed === 0) spawnObsticle();
 
-    // CHANGE SNOOP SPRITE
-    if (score % 10 === 0) {
-      snoop = !snoop;
-      player.use(sprite(frames[snoop ? 0 : 1], { height: height() / 10 }));
-    }
+ 
   });
 
   onUpdate("bg", (bg) => {
@@ -193,7 +186,7 @@ scene("game", () => {
 
 scene("lose", (score) => {
   add([
-    sprite("snoop1", { height: height() / 3.5 }),
+    sprite("plane1", { height: height() / 6 }),
     pos(width() / 2, height() / 2 - 64),
     anchor("center"),
   ]);
@@ -213,7 +206,7 @@ scene("lose", (score) => {
 
 scene("start", () => {
   add([
-    sprite("snoop1", { height: height() / 3.5 }),
+    sprite("plane1", { height: height() / 3.5 }),
     pos(width() / 2, height() / 2 - 64),
     anchor("center"),
   ]);
